@@ -6,7 +6,17 @@ import { createBot, type BotContext } from "./toolkit/index.js";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  addSymbolStep?: "awaiting_symbol";
+  addSymbolQuery?: string;
+  alertFlow?: {
+    ticker: string;
+    coinId: string;
+    coinName: string;
+    step: "awaiting_type" | "awaiting_direction" | "awaiting_value";
+    alertType?: "threshold" | "percent";
+    direction?: "above" | "below";
+  };
+  settingsStep?: "awaiting_timezone" | "awaiting_summary_time" | "awaiting_quiet_start" | "awaiting_quiet_end";
 }
 
 export type Ctx = BotContext<Session>;

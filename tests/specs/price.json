@@ -1,0 +1,18 @@
+[
+  {
+    "name": "/price shows empty watchlist message",
+    "steps": [
+      {
+        "send": { "text": "/price" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Your watchlist is empty.\n\nTap ➕ Add ticker to start tracking coins, then use /price to check them."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

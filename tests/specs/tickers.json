@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ticker:add opens the add-ticker prompt",
+    "steps": [
+      {
+        "send": { "callback": "ticker:add" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Enter the ticker symbol (e.g. BTC, ETH, SOL):"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ticker:list shows empty watchlist message",
+    "steps": [
+      {
+        "send": { "callback": "ticker:list" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Your watchlist is empty.\n\nTap ➕ Add ticker to start tracking coins."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "menu:main re-renders the welcome message",
+    "steps": [
+      {
+        "send": { "callback": "menu:main" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "👋 Welcome! Tap a button below to get started."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "schedule:settings shows defaults",
+    "steps": [
+      {
+        "send": { "callback": "schedule:settings" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "⚙️ Settings\n\nTimezone: UTC\nDaily summary: 09:00 UTC\nQuiet hours: Off\nAlert cooldown: 120m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
